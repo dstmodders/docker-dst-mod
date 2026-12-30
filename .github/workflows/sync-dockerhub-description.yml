@@ -22,7 +22,7 @@ jobs:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Send Slack notification
-        uses: codedsolar/slack-action@7747edbf087b4facb2726870a34a1f174314b5ae # v1.5.0
+        uses: codedsolar/slack-action@53f56aa15b82a737f7899f7300711c0a975f7c1d # v1.5.1
         if: ${{ github.event_name != 'pull_request' }}
         id: slack
         with:
@@ -65,7 +65,7 @@ jobs:
           fi
           exit "$exit_code"
       - name: Update Docker Hub repository overview
-        uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
+        uses: peter-evans/dockerhub-description@19aa72802ae6730a0c3106ae5a7927a91d2177d4 # v5.0.1
         if: ${{ !env.ACT }}
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -74,7 +74,7 @@ jobs:
           short-description: ${{ steps.github.outputs.description }}
           readme-filepath: ./DOCKERHUB.md
       - name: Update Slack notification
-        uses: codedsolar/slack-action@7747edbf087b4facb2726870a34a1f174314b5ae # v1.5.0
+        uses: codedsolar/slack-action@53f56aa15b82a737f7899f7300711c0a975f7c1d # v1.5.1
         if: ${{ github.event_name != 'pull_request' && always() }}
         with:
           fields: |
