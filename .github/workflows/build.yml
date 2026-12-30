@@ -47,7 +47,7 @@ jobs:
       slack-timestamp: ${{ steps.slack.outputs.slack-timestamp }}
     steps:
       - name: Send Slack notification
-        uses: codedsolar/slack-action@7747edbf087b4facb2726870a34a1f174314b5ae # v1.5.0
+        uses: codedsolar/slack-action@53f56aa15b82a737f7899f7300711c0a975f7c1d # v1.5.1
         id: slack
         with:
           text: GitHub Actions <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|${{ github.workflow }} / build-image> job in {GITHUB_REF} by {GITHUB_ACTOR}
@@ -115,7 +115,7 @@ jobs:
           tags: |
             ${{ secrets.PRIVATE_REGISTRY_HOST }}/dst-mod:${{ matrix.image.imagemagick_version }}-ktools-${{ matrix.image.ktools_version }}-klei-tools-${{ matrix.image.klei_tools_version }}-debian
       - name: Update Slack notification
-        uses: codedsolar/slack-action@7747edbf087b4facb2726870a34a1f174314b5ae # v1.5.0
+        uses: codedsolar/slack-action@53f56aa15b82a737f7899f7300711c0a975f7c1d # v1.5.1
         if: ${{ always() && needs.build-image-notify.outputs.slack-timestamp != '' }}
         continue-on-error: true
         with:
@@ -169,7 +169,7 @@ jobs:
             echo 'EOF'
           } >> "$GITHUB_OUTPUT"
       - name: Finalize Slack notification
-        uses: codedsolar/slack-action@7747edbf087b4facb2726870a34a1f174314b5ae # v1.5.0
+        uses: codedsolar/slack-action@53f56aa15b82a737f7899f7300711c0a975f7c1d # v1.5.1
         with:
           text: GitHub Actions <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|${{ github.workflow }} / build-image> job in {GITHUB_REF} by {GITHUB_ACTOR}
           color: ${{ needs.build-image.result == 'success' && '#24a943' || needs.build-image.result == 'cancelled' && '#1f242b' || '#cc1f2d' }}
@@ -188,7 +188,7 @@ jobs:
       slack-timestamp: ${{ steps.slack.outputs.slack-timestamp }}
     steps:
       - name: Send Slack notification
-        uses: codedsolar/slack-action@7747edbf087b4facb2726870a34a1f174314b5ae # v1.5.0
+        uses: codedsolar/slack-action@53f56aa15b82a737f7899f7300711c0a975f7c1d # v1.5.1
         id: slack
         with:
           text: GitHub Actions <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|${{ github.workflow }} / push-image> job in {GITHUB_REF} by {GITHUB_ACTOR}
@@ -283,7 +283,7 @@ jobs:
           sbom: false
           tags: ${{ steps.debian-meta.outputs.tags }}
       - name: Update Slack notification
-        uses: codedsolar/slack-action@7747edbf087b4facb2726870a34a1f174314b5ae # v1.5.0
+        uses: codedsolar/slack-action@53f56aa15b82a737f7899f7300711c0a975f7c1d # v1.5.1
         if: ${{ always() && needs.push-image-notify.outputs.slack-timestamp != '' }}
         continue-on-error: true
         with:
@@ -337,7 +337,7 @@ jobs:
             echo 'EOF'
           } >> "$GITHUB_OUTPUT"
       - name: Finalize Slack notification
-        uses: codedsolar/slack-action@7747edbf087b4facb2726870a34a1f174314b5ae # v1.5.0
+        uses: codedsolar/slack-action@53f56aa15b82a737f7899f7300711c0a975f7c1d # v1.5.1
         with:
           text: GitHub Actions <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|${{ github.workflow }} / push-image> job in {GITHUB_REF} by {GITHUB_ACTOR}
           color: ${{ needs.push-image.result == 'success' && '#24a943' || needs.push-image.result == 'cancelled' && '#1f242b' || '#cc1f2d' }}
